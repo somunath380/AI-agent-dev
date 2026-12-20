@@ -16,19 +16,19 @@ def generate_chunk_id(chunk: Document) -> str:
 
 def main():
     # gets filepath /Desktop/Books/AI/AI Engineering by Chip Huyen.pdf
-    # parser = argparse.ArgumentParser(description="Load a PDF into Documents")
-    # parser.add_argument("path", help="add pdf path")
-    # parser.add_argument("--max-pages", default=100, help="max number of pages the code will store")
-    # args = parser.parse_args()
-    # if not args.path.strip():
-    #     parser.error("add pdf path")
-    # file_path = Path(args.path)
-    # max_pages = args.max_pages
-    # if not file_path.is_file():
-    #     parser.error(f"PDF not found: {file_path}")
+    parser = argparse.ArgumentParser(description="Load a PDF into Documents")
+    parser.add_argument("path", help="add pdf path")
+    parser.add_argument("--max-pages", default=100, help="max number of pages the code will store")
+    args = parser.parse_args()
+    if not args.path.strip():
+        parser.error("add pdf path")
+    file_path = Path(args.path)
+    max_pages = int(args.max_pages)
+    if not file_path.is_file():
+        parser.error(f"PDF not found: {file_path}")
 
-    file_path = Path("/home/lonewolf/Desktop/Books/AI/AI Engineering by Chip Huyen.pdf")
-    max_pages = 450
+    # file_path = Path("/home/lonewolf/Desktop/Books/AI/AI Engineering by Chip Huyen.pdf")
+    # max_pages = 450
     # loads 100 pages
     docs: list[Document] = load_pdf(file_path)[1:max_pages+1] # since page 0 is blank
 

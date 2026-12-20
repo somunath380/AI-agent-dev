@@ -19,3 +19,7 @@ store = Chroma(
     embedding_function=embeddings,
     persist_directory=str(CHROMA_PATH)
 )
+
+def get_retriever(k: int = 4):
+    retriever = store.as_retriever(search_kwargs={"k": k})
+    return retriever
