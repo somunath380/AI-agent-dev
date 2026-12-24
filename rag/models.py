@@ -16,6 +16,7 @@ from rag.config import (
 
 
 def get_chat_model():
+    print(f"\nchat provider: {CHAT_PROVIDER}\n")
     if CHAT_PROVIDER == "ollama":
         return init_chat_model(
             f"ollama:{OLLAMA_CHAT_MODEL}",
@@ -30,6 +31,7 @@ def get_chat_model():
         raise ValueError(f"Unsupported provider: {CHAT_PROVIDER}")
 
 def get_embeddings():
+    print(f"\nembedding provider: {EMBEDDING_PROVIDER}\n")
     if EMBEDDING_PROVIDER == "ollama":
         return OllamaEmbeddings(
             model=OLLAMA_EMBEDDING_MODEL,

@@ -3,6 +3,9 @@ import os
 import re
 from dotenv import load_dotenv
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv(override=True)
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 

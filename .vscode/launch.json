@@ -13,7 +13,7 @@
             "envFile": "${workspaceFolder}/.env",
             "justMyCode": false,
             "args": [
-                "what the second chapter is about?"
+                "what is this book not for?"
             ]
         },
         {
