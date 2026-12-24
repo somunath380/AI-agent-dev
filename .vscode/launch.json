@@ -6,15 +6,15 @@
             "name": "Debug RAG",
             "type": "debugpy",
             "request": "launch",
-            "module": "rag.ask",
+            "module": "rag.rewrite_demo",
             "cwd": "${workspaceFolder}",
             "python": "${workspaceFolder}/.venv/bin/python",
             "console": "integratedTerminal",
             "envFile": "${workspaceFolder}/.env",
             "justMyCode": false,
-            "args": [
-                "what is this book not for?"
-            ]
+            // "args": [
+            //     "what is this book not for?"
+            // ]
         },
         {
             "name": "Build index",

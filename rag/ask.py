@@ -24,7 +24,7 @@ def main():
         retriever = get_retriever()
 
         # Execute RAG pipeline
-        response, docs = answer(
+        response, docs, rewritten_question = answer(
             question=args.question,
             model=model,
             retriever=retriever
