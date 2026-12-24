@@ -1,5 +1,3 @@
-from dotenv import load_dotenv
-from langchain_google_genai.embeddings import GoogleGenerativeAIEmbeddings
 from langchain_core.documents import Document
 import argparse
 from pathlib import Path
@@ -7,11 +5,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 import hashlib
 from rag.store import get_store
 from rag.load_pdf import load_pdf
-
-load_dotenv(override=True)
-
-embeddings = GoogleGenerativeAIEmbeddings(model="gemini-embedding-2-preview")
-store = get_store()
+import sys
 
 
 def generate_chunk_id(chunk: Document) -> str:
@@ -19,6 +13,7 @@ def generate_chunk_id(chunk: Document) -> str:
     return hashlib.sha256(key.encode("utf-8")).hexdigest()
 
 def main():
+    store = get_store()
     # gets filepath /Desktop/Books/AI/AI Engineering by Chip Huyen.pdf
     parser = argparse.ArgumentParser(description="Load a PDF into Documents")
     parser.add_argument("path", help="add pdf path")
@@ -26,6 +21,8 @@ def main():
     args = parser.parse_args()
     if not args.path.strip():
         parser.error("add pdf path")
+    if args.max_pages is not None and args.max_pages < 1:
+        parser.error("--max-pages must be at least 1")
     file_path = Path(args.path)
     if not file_path.is_file():
         parser.error(f"PDF not found: {file_path}")
@@ -44,10 +41,6 @@ def main():
     )
     chunks = splitter.split_documents(docs)
     chunk_ids = [generate_chunk_id(chunk) for chunk in chunks]
-
-    # store the chunks in batches of 100 inside try/except
-    batch = 100
-    chunks_added = 0
     
     # Store chunks in batches of 100
     batch = 100
@@ -116,6 +109,7 @@ def main():
             print(
                 f"Batch {failure['batch']}: {failure['error']}"
             )
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()

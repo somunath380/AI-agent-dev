@@ -48,7 +48,6 @@ def main():
 
     except Exception as exc:
         print(f"Error in RAG pipeline: {exc}")
-        raise
 
 
 if __name__ == "__main__":
