@@ -2,7 +2,7 @@ from pathlib import Path
 from langchain_core.documents import Document
 import argparse
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain.rag_test.load_pdf import load_pdf
+from langchain_tests.rag_test.load_pdf import load_pdf
 
 def main():
     parser = argparse.ArgumentParser(description="Load a PDF into Documents")
