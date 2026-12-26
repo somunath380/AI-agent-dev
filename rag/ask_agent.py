@@ -1,5 +1,5 @@
 from rag.tools import get_current_time, multiply, \
-    make_search_book_tool, read_text_file, list_data_files
+    make_search_book_tool, read_text_file, list_data_files, divide_tool
 from rag.models import get_chat_model
 from rag.agent import run_agent
 from rag.store import get_retriever
@@ -21,7 +21,8 @@ def main():
         get_current_time, 
         search_book,
         read_text_file,
-        list_data_files
+        list_data_files,
+        divide_tool
     ]
     model = get_chat_model().bind_tools(tools)
     while True:

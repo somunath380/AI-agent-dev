@@ -6,7 +6,7 @@
             "name": "Debug RAG",
             "type": "debugpy",
             "request": "launch",
-            "module": "rag.ask_agent",
+            "module": "rag.ask_prebuilt",
             "cwd": "${workspaceFolder}",
             "python": "${workspaceFolder}/.venv/bin/python",
             "console": "integratedTerminal",
